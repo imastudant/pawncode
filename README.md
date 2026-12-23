@@ -1,6 +1,6 @@
-# Pawn — Official Website (PawnAI & Pawn 3D)
+# PawnCode — Official Website (PawnAI & Pawn 3D)
 
-Ultra-lightweight, zero-build static website for **PawnAI** (`dev.zyvo.code`) and **Pawn 3D** (`dev.zyvo.pawn3d`), ready to host **100% free** on **Cloudflare Pages** with APK downloads on **GitHub Releases**.
+Ultra-lightweight, zero-build static website for **PawnAI** (`dev.zyvo.code`) and **Pawn 3D** (`dev.zyvo.pawn3d`), ready to host **100% free** on **Cloudflare Pages** (`pawncode.pages.dev` / `pawncode.js.org`) with APK downloads on **GitHub Releases**.
 
 ## Project Structure
 

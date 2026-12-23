@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pawn-apps.pages.dev/sitemap.xml
+Sitemap: https://pawncode.pages.dev/sitemap.xml

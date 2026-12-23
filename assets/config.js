@@ -2,13 +2,13 @@
  * Edit this file once after creating your GitHub Release or attaching a custom domain.
  */
 window.PAWN_CONFIG = {
-  brand: "Pawn",
-  domain: "https://pawn-apps.pages.dev",
+  brand: "PawnCode",
+  domain: "https://pawncode.pages.dev",
   github: {
     user: "imastudant",
-    repo: "pawn-apps",
-    url: "https://github.com/imastudant/pawn-apps",
-    releasesUrl: "https://github.com/imastudant/pawn-apps/releases/latest"
+    repo: "pawncode",
+    url: "https://github.com/imastudant/pawncode",
+    releasesUrl: "https://github.com/imastudant/pawncode/releases/latest"
   },
   pawnai: {
     name: "PawnAI",
@@ -16,7 +16,7 @@ window.PAWN_CONFIG = {
     version: "0.2.0",
     size: "101.5 MB",
     minAndroid: "Android 8.0+",
-    apkUrl: "https://github.com/imastudant/pawn-apps/releases/latest/download/PawnAI.apk"
+    apkUrl: "https://github.com/imastudant/pawncode/releases/latest/download/PawnAI.apk"
   },
   pawn3d: {
     name: "Pawn 3D",
@@ -24,7 +24,7 @@ window.PAWN_CONFIG = {
     version: "0.4.0",
     size: "2.67 MB",
     minAndroid: "Android 8.0+",
-    apkUrl: "https://github.com/imastudant/pawn-apps/releases/latest/download/Pawn3D.apk"
+    apkUrl: "https://github.com/imastudant/pawncode/releases/latest/download/Pawn3D.apk"
   },
   mcpEndpoint: "http://127.0.0.1:8787/mcp"
 };
