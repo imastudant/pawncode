@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation — PawnAI &amp; Pawn 3D</title>
+  <meta name="description" content="Install PawnAI and Pawn 3D on Android, connect over local MCP (127.0.0.1:8787/mcp), master the p3d CLI, and write Unity-style JS game scripts.">
+  <meta name="theme-color" content="#090a0d">
+  <link rel="canonical" href="https://pawn-apps.pages.dev/docs/">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://pawn-apps.pages.dev/docs/">
+  <meta property="og:title" content="PawnAI &amp; Pawn 3D Documentation">
+  <meta property="og:description" content="Android setup, local MCP bridge, p3d CLI reference, Play Mode scripting, and FAQ.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="ambient-top">
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="../" aria-label="Pawn home">
+        <img src="../assets/favicon.svg" alt="" width="28" height="28">
+        <span>Pawn</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">Overview</a>
+        <a href="../pawnai/">PawnAI</a>
+        <a href="../pawn3d/">Pawn 3D</a>
+        <a class="active" href="./">Docs</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" data-cfg="releases_url" href="https://github.com/YOUR_GITHUB_USERNAME/pawn-apps/releases/latest">Downloads</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="../">Overview</a>
+      <a href="../pawnai/">PawnAI</a>
+      <a href="../pawn3d/">Pawn 3D</a>
+      <a class="active" href="./">Docs</a>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-head" style="margin-bottom: 36px;">
+        <span class="eyebrow">Documentation</span>
+        <h1 style="margin-top: 14px; font-size: clamp(2rem, 4.5vw, 2.9rem);">Setup, MCP &amp; Command Guide</h1>
+        <p class="lead">Everything needed to install both Android apps, connect them over localhost MCP, and start building 3D scenes and games.</p>
+      </div>
+
+      <div class="docs-layout">
+        <aside class="docs-nav" aria-label="On this page">
+          <a href="#install">1. Install APKs</a>
+          <a href="#mcp">2. Connect MCP</a>
+          <a href="#cli">3. p3d CLI Reference</a>
+          <a href="#scripts">4. Play Mode &amp; Scripts</a>
+          <a href="#formats">5. Import &amp; Export</a>
+          <a href="#faq">6. FAQ</a>
+        </aside>
+
+        <article class="docs-article">
+          <section id="install">
+            <h2>1. Install PawnAI &amp; Pawn 3D</h2>
+            <p>Both apps target <strong>Android 8.0+ (API 26+)</strong> and are distributed as standard sideloaded APKs via GitHub Releases.</p>
+            <ol>
+              <li>Download <strong>PawnAI</strong> (<span data-cfg="pawnai_size">101.5 MB</span>, includes ARM64 &amp; x86_64 Linux runtime) and <strong>Pawn 3D</strong> (<span data-cfg="pawn3d_size">2.67 MB</span>).</li>
+              <li>Open each APK from your Downloads folder and grant <em>Install unknown apps</em> when Android prompts.</li>
+              <li>On first launch, grant storage access so both apps can share files cleanly inside <code class="inline-code">/sdcard/Download/PawnAI/</code>.</li>
+            </ol>
+            <div class="callout">
+              <strong>Shared workspace:</strong> Both apps read and write under <code class="inline-code">/sdcard/Download/PawnAI/</code> (<code class="inline-code">projects/</code>, <code class="inline-code">scenes/</code>, <code class="inline-code">imports/</code>, <code class="inline-code">exports/</code>, and <code class="inline-code">renders/</code>).
+            </div>
+          </section>
+
+          <section id="mcp">
+            <h2>2. Connect PawnAI to Pawn 3D via MCP</h2>
+            <p>Pawn 3D includes a pure-Kotlin localhost hub listening on <code class="inline-code">127.0.0.1:8787</code>. No cloud server, account, or token is needed.</p>
+            <ol>
+              <li>Open <strong>Pawn 3D</strong> on your phone and keep it open in the background or split screen.</li>
+              <li>Open <strong>PawnAI</strong> &rarr; <strong>MCP Connectors</strong> &rarr; add a new Streamable-HTTP connector with the endpoint below:</li>
+            </ol>
+            <div class="code-block" style="margin: 14px 0;">
+              <button class="copy-btn" type="button" data-copy="mcp-url">Copy</button>
+              <pre id="mcp-url">http://127.0.0.1:8787/mcp</pre>
+            </div>
+            <h3>Exposed MCP Tools</h3>
+            <ul>
+              <li><code class="inline-code">pawn3d_doc</code> — Returns the live command reference and argument schemas.</li>
+              <li><code class="inline-code">pawn3d_status</code> — Checks connection health, scene stats, and play state.</li>
+              <li><code class="inline-code">pawn3d_exec</code> — Runs any editor, modelling, physics, HUD, or game command.</li>
+              <li><code class="inline-code">pawn3d_eval</code> — Evaluates async JavaScript directly against <code class="inline-code">Pawn3D</code> and <code class="inline-code">THREE</code>.</li>
+              <li><code class="inline-code">pawn3d_render</code> — Renders a clean PNG screenshot from the active camera so the AI can visually inspect its work.</li>
+            </ul>
+            <p>For desktop or Termux stdio MCP clients, run <code class="inline-code">p3d mcp</code> instead.</p>
+          </section>
+
+          <section id="cli">
+            <h2>3. The <code class="inline-code">p3d</code> CLI Quick Reference</h2>
+            <p><code class="inline-code">p3d</code> is a zero-dependency Python CLI that talks to the same <code class="inline-code">127.0.0.1:8787</code> hub. Units are metres, up is <strong>+Y</strong>, and rotations are in degrees.</p>
+            <div class="code-block" style="margin: 14px 0;">
+              <button class="copy-btn" type="button" data-copy="cli-ref">Copy</button>
+              <pre id="cli-ref">p3d status                                    # Check connection &amp; scene stats
+p3d doc                                       # Full built-in command &amp; argument guide
+p3d add box --name Top --size w=1.6,h=.1,d=.9 # Add parametric primitive
+p3d add car --name Sedan --pos 0,0,2          # Add ready-made parametric model
+p3d set Top --mat gold --rough 0.25           # Material presets &amp; PBR controls
+p3d exec op.boolean '{"a":"Wall","b":"Door","operation":"subtract"}'
+p3d camera frame                              # Frame entire scene cleanly
+p3d shot /sdcard/Download/PawnAI/renders/out.png
+p3d export /sdcard/Download/PawnAI/exports/car.glb
+p3d save /sdcard/Download/PawnAI/scenes/demo.p3d</pre>
+            </div>
+            <h3>19 Ready-Made Parametric Models</h3>
+            <p>Spawn complete multi-part models with <code class="inline-code">model.add</code> and tweak their dimensions live with <code class="inline-code">model.set</code>:</p>
+            <p><code class="inline-code">house</code> · <code class="inline-code">building</code> · <code class="inline-code">tree</code> · <code class="inline-code">rock</code> · <code class="inline-code">fence</code> · <code class="inline-code">wall</code> · <code class="inline-code">stairs</code> · <code class="inline-code">table</code> · <code class="inline-code">chair</code> · <code class="inline-code">bed</code> · <code class="inline-code">lamp</code> · <code class="inline-code">crate</code> · <code class="inline-code">barrel</code> · <code class="inline-code">car</code> · <code class="inline-code">road</code> · <code class="inline-code">lathe</code> · <code class="inline-code">extrude</code></p>
+          </section>
+
+          <section id="scripts">
+            <h2>4. Play Mode &amp; Unity-Style Scripts</h2>
+            <p>Press <strong>Play (&#9654;)</strong> or run <code class="inline-code">game.play</code> to start the Rapier physics loop, on-screen joystick/JUMP controls, and object scripts. Stopping Play restores your exact pre-play scene.</p>
+            <div class="code-block" style="margin: 14px 0;">
+              <button class="copy-btn" type="button" data-copy="script-demo">Copy</button>
+              <pre id="script-demo">const vars = { speed: 3.0, reward: 10 };
+
+function onStart(self, api) {
+  self.rotation.set(0, 0, 0);
+}
+
+function onUpdate(self, api, dt) {
+  self.rotation.y += vars.speed * dt;
+}
+
+function onTouch(self, api, other) {
+  api.score.add(vars.reward);
+  api.sound("coin");
+  api.burst(self.position, { color: "#ffd27a", count: 14 });
+  api.destroy(self);
+}</pre>
+            </div>
+            <p>Available hooks: <code class="inline-code">onStart</code>, <code class="inline-code">onUpdate</code>, <code class="inline-code">onTouch</code>, <code class="inline-code">onTrigger</code>, <code class="inline-code">onTap</code>, and <code class="inline-code">onStop</code>. During Play, PawnAI can also test games autonomously via <code class="inline-code">game.press</code> and <code class="inline-code">game.stats</code>.</p>
+          </section>
+
+          <section id="formats">
+            <h2>5. Supported 3D Formats</h2>
+            <ul>
+              <li><strong>Import:</strong> <code class="inline-code">.glb</code>, <code class="inline-code">.gltf</code> (with external <code class="inline-code">.bin</code>/textures), <code class="inline-code">.fbx</code>, <code class="inline-code">.obj</code>, <code class="inline-code">.stl</code>, <code class="inline-code">.ply</code>, and native <code class="inline-code">.p3d</code> scenes. Large meshes are automatically simplified for smooth mobile frame rates.</li>
+              <li><strong>In-app Sketchfab:</strong> Search and import CC-licensed models directly from the Menu &rarr; Models drawer.</li>
+              <li><strong>Export:</strong> <code class="inline-code">.glb</code>, <code class="inline-code">.gltf</code>, <code class="inline-code">.obj</code>, <code class="inline-code">.stl</code> (supports Z-up for 3D printing), and high-res <code class="inline-code">.png</code> renders.</li>
+            </ul>
+          </section>
+
+          <section id="faq">
+            <h2>6. Frequently Asked Questions</h2>
+            <h3>Why does Pawn 3D target Android 8+ and stay only 2.67 MB?</h3>
+            <p>Pawn 3D uses Android's native WebView and a pure-Kotlin socket server with zero third-party AndroidX bloat, while compressing Three.js and Rapier WASM into a tight offline bundle.</p>
+            <h3>PawnAI says "app is not connected" when calling <code class="inline-code">p3d</code></h3>
+            <p>Android pauses background apps aggressively. Open Pawn 3D so the WebView is active, wait 1–2 seconds for the hub to reconnect, and re-run your command.</p>
+            <h3>Does PawnAI need a PC to work?</h3>
+            <p>No. Both PawnAI and Pawn 3D run 100% on your Android phone. A PC is only needed if you want to connect remotely over LAN/USB or build APKs from source.</p>
+          </section>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-copy">&copy; 2026 Pawn Ecosystem · Documentation</div>
+      <div class="footer-links">
+        <a href="../">Overview</a>
+        <a href="../pawnai/">PawnAI</a>
+        <a href="../pawn3d/">Pawn 3D</a>
+        <a data-cfg="github_url" href="https://github.com/YOUR_GITHUB_USERNAME/pawn-apps" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/config.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
